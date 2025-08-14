@@ -1,0 +1,155 @@
+# Challenge #9 — Basic Confirmation Message / Toast (UI README)
+
+Design a small, non-intrusive **confirmation toast** that briefly appears to confirm a successful action.
+
+---
+
+## 🎯 Goal (Clarity)
+- Communicate success quickly without blocking the interface.
+- Be readable, accessible, and consistent across devices.
+- Disappear automatically after a short duration.
+
+---
+
+## 🔩 Anatomy
+1. **Container** (rounded card with shadow)
+2. **Icon** (optional; e.g., checkmark)
+3. **Message text** (1 short line; max 2)
+4. **Optional action** (e.g., “Undo” / “View” link)
+
+---
+
+## 📐 Specs (At a glance)
+| Item                | Desktop                               | Mobile                                 |
+|---------------------|----------------------------------------|----------------------------------------|
+| Container width     | Auto (content) → max **480 px**        | Auto (content) → max **320 px**        |
+| Padding             | **12–16 px** vertical / **16–20 px** horizontal | **12 px** / **16 px**                  |
+| Corner radius       | **12 px**                              | **12 px**                              |
+| Shadow              | Y: **12 px**, Blur: **32 px**, Opacity: **12–16%** |
+| Icon size           | **20–24 px**                           | **20–24 px**                           |
+| Gap (icon ↔ text)   | **8–12 px**                            | **8–12 px**                            |
+| Text                | 14–16 px / 400–600                     | 14–16 px / 400–600                     |
+| Placement           | Bottom-center, **24 px** from edge     | Bottom-center, **16–20 px** from safe area |
+| Duration            | **3 s** (success/info), **5 s** (error/warn) |
+
+**8-point grid**: use 8, 12, 16, 24, 32 for spacing.
+
+---
+
+## 🎨 Color & States (Design tokens)
+Define a simple token set:
+
+- **Background / Surface**: `#0B1220` at 92–96% (for dark toast) **or** white with subtle border.
+- **Text**: On dark surface → `#FFFFFF` (90–100%).
+- **Success**: `#22C55E`
+- **Info**: `#3B82F6`
+- **Warning**: `#F59E0B`
+- **Error**: `#EF4444`
+- **Link/Action**: Use state color or brand primary.
+
+> Tip: Use color only as an accent (icon/left stripe). Keep text contrast ≥ **4.5:1**.
+
+---
+
+## 🧭 Motion (non-blocking)
+- **Enter**: Fade + slide-up **12–16 px**, **200–250 ms**, ease-out.
+- **Exit**: Fade + slide-down **12–16 px**, **150–200 ms**, ease-in.
+- **Stacking**: Multiple toasts stack vertically with **8 px** gap; newest on top.
+
+---
+
+## ♿ Accessibility
+- Text is the primary signal; icon/color are secondary.
+- Contrast: **≥ 4.5:1** for message and actions.
+- Max 2 lines; no long sentences.
+- Provide distinct icons per state (✔, ℹ, !, ✖).
+- If you prototype interactions later: success/info can map to **role=status**, error/warn to **role=alert** (for dev handoff notes).
+
+---
+
+## 🛠 Figma — Build From Scratch (Step-by-Step)
+
+1. **Create file & frames**
+   - New file → Frames: **Desktop (1440×900)** and **Mobile (375×812)**.
+
+2. **Add layout aids**
+   - Turn on rulers/guides; draw a bottom-center guide at **24 px** (desktop) and **16–20 px** (mobile) from the safe area.
+
+3. **Create the container**
+   - Draw a frame (not a rectangle): auto-size to content.
+   - **Auto Layout (horizontal)** → Gap **12 px**, Padding **12×16**.
+   - Fill (dark surface) and apply shadow (Y12 / B32 / 12–16%).
+   - Corner radius **12 px**.
+
+4. **Add the icon**
+   - Insert a 24×24 placeholder (circle or vector).
+   - Tint with state color (e.g., **Success = #22C55E**).
+
+5. **Add message text**
+   - Text style: **16 px / 400–500**, line height ~**24 px**.
+   - Example: **“Settings saved!”** (keep it short).
+   - Set text to **Auto width**, allow wrap to **max 2 lines**.
+
+6. **Optional action**
+   - Add a small **link** (Button-Text 14–16 px / 600), margin-left **8–12 px**.
+   - Use state color or brand color; underline on hover in a separate variant.
+
+7. **Refine Auto Layout**
+   - Container: **Horizontal** layout for icon + message (+ action).
+   - If the message gets 2 lines, ensure icon stays top-aligned **center** (adjust alignment to *center*).
+
+8. **Create state variants**
+   - Convert to **Component** → Add variants: **Success, Info, Warning, Error**.
+   - For each variant, change **icon** and **accent** color.
+   - Optional: add a **left accent stripe** (2–4 px) using state color.
+
+9. **Create size variants**
+   - **Default** (padding 12×16), **Compact** (8×12) for dense UIs.
+   - Keep typography consistent; only adjust padding/gap.
+
+10. **Placement frames**
+    - Add a **Bottom-Center Container** frame in each artboard (Desktop/Mobile).
+    - Place one or more toasts inside; align bottom center with the earlier guide.
+    - For stacked toasts, set parent to **Auto Layout (vertical)** with **8 px** gap.
+
+11. **Motion prototype (optional)**
+    - Duplicate a screen: Off-state → On-state.
+    - Set **Smart Animate**: In (200–250 ms, ease-out), Out (150–200 ms, ease-in), Y offset **12–16 px**, plus opacity.
+
+12. **Name & organize**
+    - Components: `Toast / Success`, `Toast / Error`, etc.
+    - Styles: `Color / State / Success`, `Text / Toast / 16`.
+    - Page sections: **Desktop**, **Mobile**, **Components**, **Examples**.
+
+13. **Examples for the board**
+    - Success: “**Item added to cart**”
+    - Info: “**Profile updated**”
+    - Warning: “**Low storage space**”
+    - Error: “**Payment failed**”
+
+14. **Export**
+    - Select examples → Export **PNG** for your README preview.
+    - Keep the **.fig** file for your repo’s `/design` folder.
+
+---
+
+## ✍️ Microcopy Tips
+- Be **clear** and **past-tense** for success: “Saved”, “Added”, “Sent”.
+- Avoid blame in errors; give next steps if needed (e.g., “Try again”).
+- Keep to **≤ 45 characters** for single-line designs.
+
+---
+
+## ✅ Review Checklist
+- [ ] Bottom-center placement with safe-area margins.
+- [ ] Readable (16 px), max 2 lines, strong contrast.
+- [ ] Icon + color match the state.
+- [ ] Subtle shadow and rounded corners.
+- [ ] Variants: Success / Info / Warning / Error.
+- [ ] Responsive examples (Desktop & Mobile).
+- [ ] Stacking spacing 8 px; newest on top.
+- [ ] Exported preview images + organized components.
+
+---
+
+## 📁 Suggested Repo Structure
